@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="毎日更新される技術記事リンク集">
+    <title>Daily Tech Notes - 毎日の技術学習</title>
+    <style>
+        :root {
+            --color-bg: #fafafa;
+            --color-text: #333;
+            --color-text-light: #666;
+            --color-primary: #2563eb;
+            --color-border: #e5e7eb;
+            --font-main: 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', sans-serif;
+            --max-width: 720px;
+            --spacing: 1rem;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            line-height: 1.8;
+            padding: var(--spacing);
+        }
+
+        .container {
+            max-width: var(--max-width);
+            margin: 0 auto;
+        }
+
+        header {
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--color-border);
+            margin-bottom: 1.5rem;
+        }
+
+        header h1 {
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+
+        header nav {
+            margin-top: 0.5rem;
+        }
+
+        header nav a {
+            color: var(--color-primary);
+            text-decoration: none;
+            margin-right: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .category {
+            margin-bottom: 1.5rem;
+        }
+
+        .category-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--color-primary);
+        }
+
+        .article-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem;
+            margin-bottom: 0.5rem;
+            background: #fff;
+            border: 1px solid var(--color-border);
+            border-radius: 6px;
+            gap: 0.5rem;
+        }
+
+        .article-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .article-title {
+            font-size: 0.9rem;
+            color: var(--color-text);
+            text-decoration: none;
+            display: block;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .article-title:hover {
+            color: var(--color-primary);
+        }
+
+        .article-author {
+            font-size: 0.75rem;
+            color: var(--color-text-light);
+            margin-top: 0.25rem;
+        }
+
+        .copy-btn {
+            background: var(--color-primary);
+            color: #fff;
+            border: none;
+            padding: 0.5rem 0.75rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .copy-btn:hover {
+            background: #1d4ed8;
+        }
+
+        .copy-btn.copied {
+            background: #22c55e;
+        }
+
+        .date-info {
+            text-align: center;
+            color: var(--color-text-light);
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 2rem;
+            color: var(--color-text-light);
+        }
+
+        footer {
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--color-border);
+            text-align: center;
+            color: var(--color-text-light);
+            font-size: 0.85rem;
+        }
+
+        @media (min-width: 768px) {
+            body {
+                padding: 2rem;
+            }
+
+            header h1 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 Daily Tech Notes</h1>
+            <nav>
+                <a href="index.html">今日のおすすめ</a>
+                <a href="archive.html">過去記事</a>
+            </nav>
+        </header>
+
+        <main>
+            <div class="date-info" id="date-info">読み込み中...</div>
+            <div id="content">
+                <div class="empty">
+                    <p>記事を読み込み中...</p>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>© 2026 Daily Tech Notes - Qiitaの記事を毎日お届け</p>
+        </footer>
+    </div>
+
+    <script>
+        async function loadArticles() {
+            const content = document.getElementById('content');
+            const dateInfo = document.getElementById('date-info');
+
+            try {
+                const response = await fetch('today.json');
+                if (!response.ok) {
+                    content.innerHTML = '<div class="empty"><p>まだ記事がありません。</p></div>';
+                    dateInfo.textContent = '';
+                    return;
+                }
+
+                const data = await response.json();
+                dateInfo.textContent = `📅 ${data.date} 更新`;
+
+                let html = '';
+                for (const [category, articles] of Object.entries(data.categories)) {
+                    html += `
+            <div class="category">
+              <div class="category-title">${category}</div>
+              ${articles.map(article => `
+                <div class="article-item">
+                  <div class="article-info">
+                    <a href="${article.url}" target="_blank" class="article-title">${article.title}</a>
+                    ${article.author ? `<div class="article-author">by ${article.author}</div>` : ''}
+                  </div>
+                  <button class="copy-btn" onclick="copyLink('${article.url}', this)">コピー</button>
+                </div>
+              `).join('')}
+            </div>
+          `;
+                }
+                content.innerHTML = html;
+            } catch (error) {
+                content.innerHTML = '<div class="empty"><p>記事の読み込みに失敗しました。</p></div>';
+                dateInfo.textContent = '';
+            }
+        }
+
+        function copyLink(url, button) {
+            navigator.clipboard.writeText(url).then(() => {
+                button.textContent = '✓';
+                button.classList.add('copied');
+                setTimeout(() => {
+                    button.textContent = 'コピー';
+                    button.classList.remove('copied');
+                }, 1500);
+            }).catch(() => {
+                const textarea = document.createElement('textarea');
+                textarea.value = url;
+                document.body.appendChild(textarea);
+                textarea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textarea);
+                button.textContent = '✓';
+                button.classList.add('copied');
+                setTimeout(() => {
+                    button.textContent = 'コピー';
+                    button.classList.remove('copied');
+                }, 1500);
+            });
+        }
+
+        loadArticles();
+    </script>
+</body>
+
+</html>

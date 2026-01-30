@@ -1,0 +1,98 @@
+{
+  "date": "2026-01-30",
+  "updated": "2026-01-30T15:37:41.265956",
+  "categories": {
+    "Python": [
+      {
+        "title": "[TorchOptics] オープンソフトで試す回折光学②― paraxial近似 × PyTorchで始める Fourier Optics ―",
+        "url": "https://qiita.com/Takeshi_Baba/items/29f83d5fc50ee3426226",
+        "author": "Takeshi_Baba"
+      },
+      {
+        "title": "中間テーブルの使いまわしによるコスト削減を思案してたらシングルトンの使い方を知れた話",
+        "url": "https://qiita.com/qiita_mita/items/39275271985e71d71573",
+        "author": "qiita_mita"
+      },
+      {
+        "title": "ジェネレータが返した値が消える理由",
+        "url": "https://qiita.com/Yudon66/items/6a4ab7cf8226d33988bf",
+        "author": "Yudon66"
+      }
+    ],
+    "Power Automate": [
+      {
+        "title": "【RPA】Power Automate for Desktop をWindows11で無料・安定して定期実行する方法",
+        "url": "https://qiita.com/marcy_st_tech/items/2e722864b07da37e43c8",
+        "author": "marcy_st_tech"
+      },
+      {
+        "title": "【速報】Copilot Studioに「マルチステージ承認（AI判断）」が来た｜人の承認フローはこう変わる",
+        "url": "https://qiita.com/Katayama_Studio/items/294c32c3be6f4e8505ce",
+        "author": "Katayama_Studio"
+      },
+      {
+        "title": "Forms の複数選択の回答を SharePoint Lists に転記する",
+        "url": "https://qiita.com/YurimyMiyu/items/30adf4629f979d579f9f",
+        "author": "YurimyMiyu"
+      }
+    ],
+    "Power Apps": [
+      {
+        "title": "AI Builder の JSON 出力を Power Apps のコレクションにそのまま入れられるようになりました",
+        "url": "https://qiita.com/Takashi_Masumori/items/916a213a4cce8b6cc42c",
+        "author": "Takashi_Masumori"
+      },
+      {
+        "title": "Power Appsを触り始めた人が最初に知るべき概念をわかりやすく解説",
+        "url": "https://qiita.com/Ex_yajima/items/f7bf081700a526431628",
+        "author": "Ex_yajima"
+      },
+      {
+        "title": "iPhoneでPower Appsがムニッとズームする現象",
+        "url": "https://qiita.com/meccha__eeyan/items/a339a8e8208f93d13dfa",
+        "author": "meccha__eeyan"
+      }
+    ],
+    "Excel": [
+      {
+        "title": "PythonによるExcelファイルのTXT形式への変換",
+        "url": "https://qiita.com/rafluctua/items/3746fb41418f42a90fde",
+        "author": "rafluctua"
+      },
+      {
+        "title": "端末でExcelを操る「xleak」徹底ガイド",
+        "url": "https://qiita.com/automation2025/items/2ac0b2bd1e0c00d10ff3",
+        "author": "automation2025"
+      },
+      {
+        "title": "【初心者向け】Excel管理から学ぶ、データベースの基礎",
+        "url": "https://qiita.com/naoiterate/items/c29a55a77568d8cc0f3f",
+        "author": "naoiterate"
+      }
+    ],
+    "DX・業務改善": [
+      {
+        "title": "🚀 DX時代の中小企業が本当に導入すべき必須AIソリューションTop5",
+        "url": "https://qiita.com/Sayaka_bnr/items/3177a09f1ae97849d76a",
+        "author": "Sayaka_bnr"
+      },
+      {
+        "title": "2026年のソフトウェア開発トレンド：マルチエージェント協調と企業導入の加速",
+        "url": "https://qiita.com/pythonista0328/items/f7aa01a8ca75a749ed70",
+        "author": "pythonista0328"
+      },
+      {
+        "title": "NotebookLMでREADMEと営業資料を同時に作る方法",
+        "url": "https://qiita.com/iasou24/items/bb53aeaebc13bc073252",
+        "author": "iasou24"
+      }
+    ],
+    "個人開発": [
+      {
+        "title": "【深掘り】MetaによるManus買収：XR「触覚」の終局と、個人開発者がAIで勝ち抜くための生存戦略",
+        "url": "https://qiita.com/zhoupeilin947/items/3c44e7dbdbd2d5b9543d",
+        "author": "zhoupeilin947"
+      }
+    ]
+  }
+}
